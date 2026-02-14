@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine 💖</title>
+
+<style>
+body{
+  font-family:Arial;
+  background:linear-gradient(135deg,#ffeef2,#ffd6e0);
+  text-align:center;
+  margin:0;
+  padding:20px;
+  overflow:hidden;
+}
+
+/* ===== الصفحة الأولى ===== */
+#question{
+  margin-top:120px;
+}
+
+h1{ color:#d6336c; }
+
+button{
+  padding:14px 24px;
+  font-size:18px;
+  border:none;
+  border-radius:12px;
+  cursor:pointer;
+  margin:10px;
+  transition:0.2s;
+}
+
+.yes{
+  background:#d6336c;
+  color:white;
+}
+
+.no{
+  background:white;
+  position:absolute;
+}
+
+/* ===== صفحة الكارت ===== */
+#cardPage{
+  display:none;
+}
+
+.container{
+  max-width:400px;
+  margin:auto;
+  background:white;
+  padding:20px;
+  border-radius:20px;
+}
+
+input, textarea{
+  width:100%;
+  padding:12px;
+  margin:10px 0;
+  border-radius:10px;
+  border:1px solid #ddd;
+}
+
+.card{
+  display:none;
+  animation:fade 1s;
+}
+
+#slider{
+  display:flex;
+  overflow-x:auto;
+  gap:10px;
+  scroll-snap-type:x mandatory;
+}
+
+#slider img{
+  min-width:100%;
+  border-radius:15px;
+  scroll-snap-align:center;
+}
+
+@keyframes fade{
+  from{opacity:0; transform:scale(0.8);}
+  to{opacity:1;}
+}
+
+/* قلوب */
+.heart{
+  position:fixed;
+  bottom:-20px;
+  animation:up 6s linear infinite;
+}
+
+@keyframes up{
+  to{ transform:translateY(-110vh); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ===== الصفحة الأولى ===== -->
+<div id="question">
+  <h1>Will you be my Valentine? 😍</h1>
+  <button class="yes" id="yesBtn">Yes ❤️</button>
+  <button class="no" id="noBtn">No 😅</button>
+</div>
+
+<!-- ===== صفحة الكارت ===== -->
+<div id="cardPage">
+  <div class="container">
+    <h2>Create your love card 💌</h2>
+
+    <input id="name" placeholder="Her name">
+    <textarea id="msg" placeholder="Write something sweet..."></textarea>
+
+    <input type="file" id="photos" multiple accept="image/*">
+    <input id="music" placeholder="Put mp3 link">
+
+    <button onclick="create()">Create ❤️</button>
+
+    <div class="card" id="card">
+      <h3 id="showName"></h3>
+      <p id="showMsg"></p>
+      <div id="slider"></div>
+      <audio id="song" controls></audio>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ===== زر No يهرب ===== */
+let no = document.getElementById("noBtn");
+
+function moveNo(){
+  const w = no.offsetWidth;
+  const h = no.offsetHeight;
+  const x = Math.random() * (window.innerWidth - w);
+  const y = Math.random() * (window.innerHeight - h);
+  no.style.left = x + "px";
+  no.style.top = y + "px";
+}
+
+no.addEventListener("mouseover", moveNo);
+no.addEventListener("touchstart", moveNo);
+
+/* ===== زر Yes ===== */
+let yes = document.getElementById("yesBtn");
+yes.onclick = ()=>{
+  document.getElementById("question").style.display="none";
+  document.getElementById("cardPage").style.display="block";
+};
+
+/* ===== إنشاء الكارت ===== */
+function create(){
+  showName.textContent = name.value || "❤️";
+  showMsg.textContent = msg.value || "";
+
+  slider.innerHTML="";
+  Array.from(photos.files).forEach(file=>{
+    const img = document.createElement("img");
+    const url = URL.createObjectURL(file);
+    img.src = url;
+    slider.appendChild(img);
+    img.onload = ()=>URL.revokeObjectURL(url);
+  });
+
+  if(music.value){
+    song.src = music.value;
+    song.play().catch(()=>{});
+  }
+
+  card.style.display="block";
+}
+
+/* ===== قلوب ===== */
+setInterval(()=>{
+  let h = document.createElement("div");
+  h.className="heart";
+  h.innerHTML="❤️";
+  h.style.left=Math.random()*100+"vw";
+  h.style.fontSize=(Math.random()*20+20)+"px";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+},300);
+</script>
+
+</body>
+</html>
